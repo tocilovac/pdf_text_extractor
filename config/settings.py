@@ -1,29 +1,32 @@
 import os
+from pydantic_settings import BaseSettings  # ✅ Updated for Pydantic v2
 
-# 📝 Default language for OCR
-# You can use multiple languages like: "fas+eng" (Persian + English)
-OCR_LANGUAGE = "fas+eng"
+class Settings(BaseSettings):
+    # 📝 OCR language support (Persian + English)
+    # OCR_LANGUAGE: str = "fas+eng"
+    OCR_LANGUAGE: str = "fas"
 
-# 🧭 Default output directory for extracted .txt files
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUTPUT_DIR = os.path.join(BASE_DIR, "output")
+    # ⚙️ Tesseract configuration
+    TESSERACT_CONFIG: str = "--oem 3 --psm 6"
+    OCR_DPI: int = 300
 
-# ⚙️ OCR Settings (Tesseract)
-TESSERACT_CONFIG = r"--oem 3 --psm 6"
+    # 🧭 Output directory
+    BASE_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    OUTPUT_DIR: str = os.path.join(BASE_DIR, "output")
 
-# 🧼 Cleaner Settings
-# True = remove empty lines, multiple spaces, etc.
-CLEAN_TEXT = True
+    # 📄 File encoding
+    OUTPUT_ENCODING: str = "utf-8"
 
-# 🧪 Debug mode for verbose logging
-DEBUG_MODE = True
+    # 🧼 Cleaner settings
+    CLEAN_TEXT: bool = True
 
-# 📄 File encoding for output text files
-OUTPUT_ENCODING = "utf-8"
+    # 🧪 Debug mode
+    DEBUG_MODE: bool = True
 
-# 🚀 Performance settings
-# For example, max pages to process to avoid long runtimes on very large PDFs
-MAX_PAGES = None  # or set to an int like 200
+    # 🚀 Performance settings
+    MAX_PAGES: int | None = None  # Set to int like 200 if needed
 
-# ✅ Supported file extensions (in case we add more formats later)
-SUPPORTED_EXTENSIONS = [".pdf"]
+    # ✅ Supported file extensions
+    SUPPORTED_EXTENSIONS: list[str] = [".pdf"]
+
+settings = Settings()

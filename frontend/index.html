@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>استخراج متن از PDF</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/static/styles.css" />
+<style>
+body { font-family: 'Vazir', sans-serif; }
+#preview pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    direction: rtl;
+    text-align: right;
+    font-family: inherit;
+}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans p-6">
+
+<div class="max-w-xl mx-auto bg-white shadow-lg rounded-xl p-8 space-y-6">
+<h1 class="text-3xl font-extrabold text-blue-700 text-center">استخراج متن از PDF</h1>
+
+<form id="uploadForm" class="space-y-4">
+    <input type="file" id="pdfFile" accept=".pdf" class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+
+    <div class="flex justify-between text-sm font-medium text-gray-700">
+    <label class="flex items-center gap-2">
+        <input type="radio" name="format" value="plain" checked />
+        <span>متن ساده</span>
+    </label>
+    <label class="flex items-center gap-2">
+        <input type="radio" name="format" value="markdown" />
+        <span>Markdown</span>
+    </label>
+    <label class="flex items-center gap-2">
+        <input type="radio" name="format" value="html" />
+        <span>HTML</span>
+    </label>
+    </div>
+
+    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">
+    استخراج و دانلود فایل
+    </button>
+</form>
+
+<div id="status" class="text-center text-green-600 font-semibold"></div>
+
+<!-- ✅ Live preview pane -->
+<div id="preview" class="mt-6 p-4 bg-gray-100 border border-gray-300 rounded-lg text-sm leading-relaxed" style="display:none;"></div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

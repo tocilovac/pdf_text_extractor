@@ -1,0 +1,28 @@
+/* styles.css */
+
+/* Persian font (optional if you host locally or use CDN) */
+@import url('https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css');
+
+body {
+font-family: 'Vazir', sans-serif;
+direction: rtl;
+background-color: #f9fafb; /* Tailwind's gray-50 */
+color: #1f2937; /* Tailwind's gray-800 */
+}
+
+/* Custom button hover (if needed) */
+button:hover {
+transition: background-color 0.3s ease;
+}
+
+/* Status message styles */
+#status {
+font-weight: 600;
+margin-top: 1rem;
+}
+
+/* Optional: tweak input focus ring */
+input:focus {
+outline: none;
+box-shadow: 0 0 0 2px #3b82f6; /* Tailwind blue-500 */
+}

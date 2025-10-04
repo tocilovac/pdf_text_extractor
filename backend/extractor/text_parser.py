@@ -1,5 +1,7 @@
 import fitz  # PyMuPDF
 from loguru import logger
+from config.settings import settings
+
 
 def extract_text_from_pdf(pdf_path: str) -> str:
     """
@@ -14,10 +16,16 @@ def extract_text_from_pdf(pdf_path: str) -> str:
             num_pages = pdf_document.page_count
             logger.info(f"📄 Total pages: {num_pages}")
 
-            for page_num in range(num_pages):
-                page = pdf_document.load_page(page_num)
-                page_text = page.get_text("text")  # Extract textual content
-                text_content.append(page_text)
+            max_pages = settings.MAX_PAGES or num_pages
+            for page_num in range(min(num_pages, max_pages)):
+                try:
+                    page = pdf_document.load_page(page_num)
+                    page_text = page.get_text("text").strip()
+                    if not page_text:
+                        logger.warning(f"⚠️ Page {page_num+1} is empty or has no extractable text.")
+                    text_content.append(page_text)
+                except Exception as e:
+                    logger.error(f"❌ Failed to read page {page_num+1}: {e}")
 
     except Exception as e:
         logger.exception(f"❌ Error reading PDF {pdf_path}: {e}")
